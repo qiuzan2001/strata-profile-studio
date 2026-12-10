@@ -253,7 +253,8 @@ def _turns_svg(card) -> str:
 def _settings(card) -> str:
     if not card["settings"]:
         return "<p class='small muted'>Each speed setting has the engine default.</p>"
-    rows = "".join(f"<tr><td class='mono'>{E(s['flag'])} {'<span class=\"chip cal\">calibrated</span>' if s['calibrated'] else ''}</td>"
+    _chip = '<span class="chip cal">calibrated</span>'
+    rows = "".join(f"<tr><td class='mono'>{E(s['flag'])} {_chip if s['calibrated'] else ''}</td>"
                    f"<td class='num mono'>{E(s['value'])}</td><td class='muted'>{E(s['default'] or '')}</td></tr>" for s in card["settings"])
     t = card.get("tune")
     tl = ""
